@@ -24,9 +24,9 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade, prazo_atual=No
     # Descricao: no maximo 100 caracteres
     if len(descricao) > 100:
         erros.append("Descrição: no máximo 100 caracteres.")
-    # Categoria: entre 5 e 30 caracteres e nao pode ser so numeros
-    if len(categoria) < 5 or len(categoria) > 30 or categoria.isdigit():
-        erros.append("Categoria: de 5 a 30 caracteres, não só números.")
+    # Categoria: so aceita valores da lista CATEGORIAS (bloqueia adulteracao no HTML)
+    if categoria not in CATEGORIAS:
+        erros.append("Categoria inválida.")
     # Prioridade: so aceita ALTA, MEDIA ou BAIXA
     if prioridade not in ("ALTA", "MEDIA", "BAIXA"):
         erros.append("Prioridade inválida.")
