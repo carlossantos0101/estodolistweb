@@ -129,7 +129,7 @@ def reabrir(idtarefa):
     if tarefa is None or tarefa["status"] != "Concluída":  # nao existe ou nao esta concluida
         flash("Não há o que reabrir nessa tarefa.")
     elif reabrir_tarefa(idtarefa):             # tenta reabrir (status -> Pendente)
-        flash("Tarefa reaberta. Boa sorte!")
+        flash("A tarefa foi reaberta.")
     else:
         flash("Não foi possível reabrir a tarefa.")
     return redirect("/")                       # volta pra home
