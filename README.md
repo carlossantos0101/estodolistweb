@@ -1,31 +1,15 @@
-<!--
+
 =====================================================================
-TEMPLATE DE README.md - EsToDoList (Projetos de Software I)
 
-COMO USAR:
-1. Salve este arquivo como README.md, na pasta principal do projeto
-   (ao lado do app.py).
-2. Troque tudo que estiver entre \[colchetes] pelas suas informações.
-
-e depois APAGUE todos eles, inclusive este bloco.
-4. Salve, faça o commit e o push. O GitHub mostra o README
-automaticamente na página do repositório.
-
-DICA: o README é o cartão de visitas do seu projeto. Quem abrir o
-repositório (um recrutador, um colega, você daqui a um ano) precisa
-entender o que é, como rodar e o que foi feito, sem perguntar nada.
-===
-
-\-->
 
 # EsToDoList
 
-> \[Uma frase sobre o projeto. Exemplo: Sistema web para organizar tarefas com categoria, prazo e prioridade.]
+> \[Sistema web de gerenciamento de tarefas, desenvolvido para facilitar a organização de atividades por meio de categorias, prazos, prioridades e status.]
 
 <!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
-**Autor(a):** \[Seu nome completo]
-**Turma:** \[Ex.: Técnico em Desenvolvimento de Sistemas, 2026/2]
+**Autor(a):** \[Carlos Eduardo Oliveira Santos]
+**Turma:** \[Técnico em Desenvolvimento de Sistemas, 2026/2]
 **Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados
 **Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima
 **Escola:** SENAI/SESI Itapeva
@@ -34,13 +18,15 @@ entender o que é, como rodar e o que foi feito, sem perguntar nada.
 
 ## Sobre o projeto
 
-<!-- Escreva 3 a 5 linhas com as suas palavras: qual problema o sistema resolve, quem usa e o que dá para fazer nele. Não copie do enunciado. -->
+\[O EsToDoList é uma aplicação web desenvolvida para auxiliar na organização e no gerenciamento de tarefas do dia a dia.
 
-\[Escreva aqui.]
+O sistema permite cadastrar atividades, adicionar descrições, definir categorias, estabelecer prazos e selecionar níveis de prioridade.
+
+Além disso, oferece recursos para editar, concluir, reabrir e excluir tarefas, mantendo todas as informações armazenadas em um banco de dados MySQL.
+
+O projeto foi desenvolvido como atividade prática do curso de Desenvolvimento de Sistemas, com o objetivo de aplicar conhecimentos de programação back-end, desenvolvimento web e banco de dados.]
 
 ## Funcionalidades
-
-<!-- Marque com \[x] o que o SEU sistema faz hoje. Deixe \[ ] no que ainda não faz. Seja honesto(a): é isso que mostra a evolução do projeto. -->
 
 * \[x] Entrar no sistema com login e sair (logout)
 * \[x] Proteger as páginas: sem login, o sistema manda para a tela de entrada
@@ -52,7 +38,6 @@ entender o que é, como rodar e o que foi feito, sem perguntar nada.
 * \[x] Excluir tarefa, com tela de confirmação
 * \[x] Reabrir tarefa concluída (desafio da Aula 19)
 * \[ ] Publicar o sistema na internet (deploy), previsto para a próxima aula
-* \[ ] \[Outra funcionalidade que você criou, se houver]
 
 ## Telas
 
@@ -96,8 +81,8 @@ Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 **1. Baixe o projeto**
 
 ```
-git clone https://github.com/\[SEU-USUARIO]/\[NOME-DO-REPOSITORIO].git
-cd \[NOME-DO-REPOSITORIO]
+git clone https://github.com/carlossantos0101/estodolistweb.git
+cd estodolistweb
 ```
 
 **2. Instale as bibliotecas**
@@ -125,8 +110,6 @@ python app.py
 **6. Abra no navegador**
 
 Acesse `http://localhost:5000`. O login de teste está definido no início do `app.py` (`ADMIN\_EMAIL` e `ADMIN\_SENHA`).
-
-<!-- Se o seu projeto tem algum passo a mais (outro arquivo SQL, outra biblioteca, outra porta), acrescente aqui. Teste os passos em uma pasta nova para ter certeza de que funcionam. -->
 
 ## Estrutura do projeto
 
@@ -178,25 +161,27 @@ Tabela `tarefa`:
 
 ## Desafio da Aula 19: reabrir tarefa
 
-<!-- Explique com as SUAS palavras. Duas ou três frases em cada item bastam. Não precisa colar o código. -->
+Uma das funcionalidades desenvolvidas durante o projeto foi a possibilidade de reabrir tarefas que já foram concluídas.
 
-**O problema:** \[Por que o botão Reabrir é útil? O que acontecia antes dele?]
+**O problema:** \[Antes dessa implementação, uma tarefa marcada como concluída não possuía uma opção para voltar ao status de pendente. Isso dificultava a correção de situações em que uma atividade havia sido concluída por engano.]
 
 **Como resolvi:**
 
-* Em `database.py`: \[O que faz a função `reabrir\_tarefa` e qual comando SQL ela usa?]
-* Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
-* Em `index.html`: \[Como o botão aparece só nas tarefas concluídas?]
+* Em `database.py`: \[Foi criada a `função reabrir_tarefa()`, responsável por atualizar o status da tarefa no banco de dados para Pendente, utilizando o comando SQL UPDATE.]
+* Em `app.py`: \[ Foi criada a rota `/reabrir/<id>`, que verifica se a tarefa existe e se está concluída antes de realizar a alteração. A rota aceita apenas requisições POST.]
+* Em `index.html`: \[Foi implementada uma condição com Jinja2 para exibir o botão Reabrir somente nas tarefas que possuem o status Concluída.
 
-**O que aprendi / maior dificuldade:** \[Escreva aqui.]
+]
+
+**O que aprendi / maior dificuldade:** \[Com essa implementação, foi possível compreender melhor a integração entre Python, Flask, HTML e MySQL, além de trabalhar com rotas, condições e atualização de registros no banco de dados.]
 
 ## Limitações conhecidas
 
-<!-- Todo projeto real tem pontos a melhorar. Listar os seus mostra maturidade. Mantenha os dois primeiros e acrescente o que você notou. -->
+* O sistema utiliza um único usuário de acesso, sem funcionalidade de cadastro de novos usuários.
 
-* A chave secreta da sessão, a senha do MySQL e o login de teste ainda estão escritos **dentro do código**. Isso é aceitável só no seu computador. Antes de publicar o sistema na internet, esses segredos vão para variáveis de ambiente (assunto da próxima aula).
-* Existe um único usuário de teste; não há cadastro de usuários.
-* \[Outra limitação que você percebeu.]
+* As informações de autenticação e conexão com o banco ainda precisam de uma configuração mais segura.
+
+* A aplicação está preparada para execução local e ainda não possui publicação em um servidor de produção.
 
 ## Próximos passos
 
@@ -206,10 +191,10 @@ Tabela `tarefa`:
 
 ## Autor(a)
 
-**\[Seu nome completo]**
+**\[Carlos Eduardo Oliveira Santos]**
 
-* GitHub: [https://github.com/SEU-USUARIO](https://github.com/SEU-USUARIO)
-* E-mail: \[seu-email@exemplo.com]
+* GitHub: [https://github.com/carlossantos0101](https://github.com/carlossantos0101)
+* E-mail: \[carlosed.santos.senai@gmail.com]
 
 <!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
 
