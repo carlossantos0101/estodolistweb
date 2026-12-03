@@ -3,10 +3,16 @@
 {% block content %}
     <main class="max-w-xl mx-auto px-4 py-8">
         {# action="/adicionar" method="post": ao clicar Salvar, envia os dados pra rota /adicionar #}
-        <form action="/adicionar" method="post"
+        <form method="post"
                 class="bg-white rounded-xl shadow p-6 space-y-4">
-            <h2 class="text-xl font-bold">Nova Tarefa</h2>
             {# Bloco de erros: so aparece se a lista 'erros' tiver algo #}
+            <h2 class="text-xl font-bold">
+                {% if "editar" in request.path %}
+                    Editar Tarefa
+                {% else %}
+                    Nova Tarefa
+                {% endif %}
+            </h2>
             {% if erros %}
                 <ul class="bg-red-100 text-red-700 rounded-lg px-4 py-3 space-y-1">
                 {% for erro in erros %}

@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, session, redirect, flash
-from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, apagar_tarefa) 
+from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa) 
 from datetime import date
 
 # Lista de categorias que aparecem no <select> do formulario.html
@@ -16,7 +16,7 @@ ADMIN_SENHA = "123456"
 
 # Função que CONFERE os dados da tarefa e devolve uma lista de erros.
 # Lista vazia = tudo certo. Lista com itens = algo errado.
-def validar_tarefa(nome, descricao, categoria, prazo, prioridade):
+def validar_tarefa(nome, descricao, categoria, prazo, prioridade, prazo_atual=None):
     erros = []
     # Nome: entre 5 e 30 caracteres e nao pode ser so numeros
     if len(nome) < 5 or len(nome) > 30 or nome.isdigit():
@@ -36,7 +36,7 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade):
     else:
         try:
             data = date.fromisoformat(prazo)   # texto "2026-11-23" vira data
-            if data < date.today():            # data menor que hoje = passou
+            if data < date.today() and prazo != prazo_atual:            # data menor que hoje = passou
                 erros.append("A data de prazo não pode estar no passado.")
         except ValueError:                     # data em formato invalido
             erros.append("Data de prazo inválida.")
@@ -72,13 +72,6 @@ def login():
     else:
         return render_template("login.html", msgerro="E-mail ou senha estão incorretos!")
 
-
-# ----------------------
-# Rota Logout
-@app.route("/logout")
-def logout():
-    session.clear()  # Apaga a lista sessão
-    return redirect("/login")
 
 # -----------------------------------------
 # Rota para adicionar tarefa
@@ -139,13 +132,60 @@ def excluir(idtarefa):
     apagar_tarefa(idtarefa)                    # POST = apaga do banco
     flash("Tarefa excluída.")
     return redirect("/")
-        
+
+@app.route("/editar/<int:idtarefa>", methods=["GET", "POST"])
+def editar(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+    if tarefa is None:
+        flash("Tarefa não encontrada.")
+        return redirect("/")
+
+    if request.method == "GET":
+        return render_template("formulario.html", categorias=CATEGORIAS, dados=tarefa, erros=[])
+
+    # POST : nome vazio mantém o valor atual
+    nome_tarefa = request.form.get("nome_tarefa", "").strip()
+    nome_tarefa = nome_tarefa or tarefa["nome_tarefa"]
+    descricao = request.form.get("descricao", "").strip()
+    categoria = request.form.get("categoria", "").strip()
+    prazo_atual = tarefa["data_prazo"].isoformat()  # pega a data atual da tarefa
+    data_prazo = request.form.get("data_prazo", "") or prazo_atual  # se vazio, mantém a data atual
+    prioridade = request.form.get("prioridade", "")
+
+    # Passo 6 : Validar os campos aqui
+    erros = validar_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade, prazo_atual)
+    if erros:
+        return render_template("formulario.html", categorias=CATEGORIAS,
+                               dados=request.form, erros=erros)
+
+    # Passo 7 : Gravar no banco aqui
+    if alterar_tarefa(idtarefa, nome_tarefa, descricao, categoria, data_prazo, prioridade):
+        flash("Tarefa atualizada.")
+    else:
+        flash("Não foi possível atualizar a tarefa.")
+    return redirect("/")
+
+
+
+# Rota Logout
+@app.route("/logout")
+def logout():
+    session.clear()  # Apaga a lista sessão
+    flash("Você saiu do sistema.")
+    return redirect("/login")
+
+@app.before_request
+def proteger_rotas():
+    publicas = ("login", "static")
+    if request.endpoint not in publicas and not session.get("login"):
+        return redirect("/login")
+
 # --------------------------------------
 # Tratamento de erro - Código 404
 @app.errorhandler(404)
 def not_found(erro):
     return render_template("erro404.html"), 404
-''
+
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

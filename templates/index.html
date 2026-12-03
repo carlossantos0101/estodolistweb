@@ -73,7 +73,11 @@
                     </button>
                    </form>
                 {% endif %}
-                {# Editar aqui #}
+                <a href="/editar/{{ tarefa.idtarefa }}"
+                   class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
+                          bg-amber-100 text-amber-800">
+                    Editar
+                </a>    
                 {# Link Excluir: leva pra pagina de confirmacao (/excluir/id) #}
                 <a href="/excluir/{{ tarefa.idtarefa }}"
                     class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
