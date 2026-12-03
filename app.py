@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, session, redirect, flash
-from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa) 
+from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, reabrir_tarefa, alterar_tarefa, apagar_tarefa) 
 from datetime import date
 
 # Lista de categorias que aparecem no <select> do formulario.html
@@ -115,6 +115,23 @@ def concluir(idtarefa):
         flash("Tarefa concluída. Bom trabalho!")
     else:
         flash("Não foi possível concluir a tarefa.")
+    return redirect("/")                       # volta pra home
+
+
+#------------------------------------------------
+
+# Rota para reabrir tarefa concluida
+# <int:idtarefa> = pega o numero da tarefa que vem na URL (ex: /reabrir/18)
+# So aceita POST (o botao "Reabrir" envia o form)
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)           # procura a tarefa no banco
+    if tarefa is None or tarefa["status"] != "Concluída":  # nao existe ou nao esta concluida
+        flash("Não há o que reabrir nessa tarefa.")
+    elif reabrir_tarefa(idtarefa):             # tenta reabrir (status -> Pendente)
+        flash("Tarefa reaberta. Boa sorte!")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
     return redirect("/")                       # volta pra home
 
 
