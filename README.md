@@ -4,12 +4,12 @@
 
 # EsToDoList
 
-> \Sistema web de gerenciamento de tarefas, desenvolvido para facilitar a organização de atividades por meio de categorias, prazos, prioridades e status.
+> Sistema web de gerenciamento de tarefas, desenvolvido para facilitar a organização de atividades por meio de categorias, prazos, prioridades e status.
 
 <!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
-**Autor(a):** \Carlos Eduardo Oliveira Santos
-**Turma:** \Técnico em Desenvolvimento de Sistemas, 2026/2
+**Autor(a):** Carlos Eduardo Oliveira Santos
+**Turma:** Técnico em Desenvolvimento de Sistemas, 2026/2
 **Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados
 **Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima
 **Escola:** SENAI/SESI Itapeva
@@ -18,7 +18,7 @@
 
 ## Sobre o projeto
 
-\O EsToDoList é uma aplicação web desenvolvida para auxiliar na organização e no gerenciamento de tarefas do dia a dia.
+O EsToDoList é uma aplicação web desenvolvida para auxiliar na organização e no gerenciamento de tarefas do dia a dia.
 
 O sistema permite cadastrar atividades, adicionar descrições, definir categorias, estabelecer prazos e selecionar níveis de prioridade.
 
@@ -169,13 +169,13 @@ Uma das funcionalidades desenvolvidas durante o projeto foi a possibilidade de r
 
 **Como resolvi:**
 
-* Em `database.py`: \[Foi criada a `função reabrir_tarefa()`, responsável por atualizar o status da tarefa no banco de dados para Pendente, utilizando o comando SQL UPDATE.]
-* Em `app.py`: \[ Foi criada a rota `/reabrir/<id>`, que verifica se a tarefa existe e se está concluída antes de realizar a alteração. A rota aceita apenas requisições POST.]
-* Em `index.html`: \Foi implementada uma condição com Jinja2 para exibir o botão Reabrir somente nas tarefas que possuem o status Concluída.
+* Em `database.py`: Foi criada a `função reabrir_tarefa()`, responsável por atualizar o status da tarefa no banco de dados para Pendente, utilizando o comando SQL UPDATE.
+* Em `app.py`:  Foi criada a rota `/reabrir/<id>`, que verifica se a tarefa existe e se está concluída antes de realizar a alteração. A rota aceita apenas requisições POST.
+* Em `index.html`: Foi implementada uma condição com Jinja2 para exibir o botão Reabrir somente nas tarefas que possuem o status Concluída.
 
 
 
-**O que aprendi / maior dificuldade:** \Com essa implementação, foi possível compreender melhor a integração entre Python, Flask, HTML e MySQL, além de trabalhar com rotas, condições e atualização de registros no banco de dados.
+**O que aprendi / maior dificuldade:** Com essa implementação, foi possível compreender melhor a integração entre Python, Flask, HTML e MySQL, além de trabalhar com rotas, condições e atualização de registros no banco de dados.
 
 ## Limitações conhecidas
 
@@ -189,7 +189,7 @@ Uma das funcionalidades desenvolvidas durante o projeto foi a possibilidade de r
 
 * \[ ] Publicar o sistema na internet (deploy)
 * \[ ] Mover os segredos do código para variáveis de ambiente
-* \[ ] \Uma ideia sua: filtrar por categoria, ordenar por prazo, buscar por nome...
+* \[ ] Uma ideia sua: filtrar por categoria, ordenar por prazo, buscar por nome...
 
 ## Autor(a)
 
