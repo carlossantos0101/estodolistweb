@@ -4,12 +4,12 @@
 
 # EsToDoList
 
-> \[Sistema web de gerenciamento de tarefas, desenvolvido para facilitar a organização de atividades por meio de categorias, prazos, prioridades e status.]
+> \Sistema web de gerenciamento de tarefas, desenvolvido para facilitar a organização de atividades por meio de categorias, prazos, prioridades e status.
 
 <!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
-**Autor(a):** \[Carlos Eduardo Oliveira Santos]
-**Turma:** \[Técnico em Desenvolvimento de Sistemas, 2026/2]
+**Autor(a):** \Carlos Eduardo Oliveira Santos
+**Turma:** \Técnico em Desenvolvimento de Sistemas, 2026/2
 **Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados
 **Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima
 **Escola:** SENAI/SESI Itapeva
@@ -18,13 +18,13 @@
 
 ## Sobre o projeto
 
-\[O EsToDoList é uma aplicação web desenvolvida para auxiliar na organização e no gerenciamento de tarefas do dia a dia.
+\O EsToDoList é uma aplicação web desenvolvida para auxiliar na organização e no gerenciamento de tarefas do dia a dia.
 
 O sistema permite cadastrar atividades, adicionar descrições, definir categorias, estabelecer prazos e selecionar níveis de prioridade.
 
 Além disso, oferece recursos para editar, concluir, reabrir e excluir tarefas, mantendo todas as informações armazenadas em um banco de dados MySQL.
 
-O projeto foi desenvolvido como atividade prática do curso de Desenvolvimento de Sistemas, com o objetivo de aplicar conhecimentos de programação back-end, desenvolvimento web e banco de dados.]
+O projeto foi desenvolvido como atividade prática do curso de Desenvolvimento de Sistemas, com o objetivo de aplicar conhecimentos de programação back-end, desenvolvimento web e banco de dados.
 
 ## Funcionalidades
 
@@ -37,7 +37,7 @@ O projeto foi desenvolvido como atividade prática do curso de Desenvolvimento d
 * \[x] Editar tarefa
 * \[x] Excluir tarefa, com tela de confirmação
 * \[x] Reabrir tarefa concluída (desafio da Aula 19)
-* \[ ] Publicar o sistema na internet (deploy), previsto para a próxima aula
+* \[x] Publicar o sistema na internet (deploy), previsto para a próxima aula
 
 ## Telas
 
@@ -50,11 +50,13 @@ Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 
 |Login|Lista de tarefas|
 |-|-|
-|!\[Tela de login](docs/prints/login.png)|!\[Lista de tarefas](docs/prints/lista.png)|
+|!\[Tela de login](docs/prints/login.png|!\
+[Lista de tarefas](docs/prints/lista.png)|
 
 |Nova tarefa|Tarefa concluída e botão Reabrir|
 |-|-|
-|!\[Formulário de nova tarefa](docs/prints/formulario.png)|!\[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
+|!\[Formulário de nova tarefa](docs/prints/formulario.png)|!\
+[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
 
 ## Tecnologias usadas
 
@@ -163,17 +165,17 @@ Tabela `tarefa`:
 
 Uma das funcionalidades desenvolvidas durante o projeto foi a possibilidade de reabrir tarefas que já foram concluídas.
 
-**O problema:** \[Antes dessa implementação, uma tarefa marcada como concluída não possuía uma opção para voltar ao status de pendente. Isso dificultava a correção de situações em que uma atividade havia sido concluída por engano.]
+**O problema:** \Antes dessa implementação, uma tarefa marcada como concluída não possuía uma opção para voltar ao status de pendente. Isso dificultava a correção de situações em que uma atividade havia sido concluída por engano.
 
 **Como resolvi:**
 
 * Em `database.py`: \[Foi criada a `função reabrir_tarefa()`, responsável por atualizar o status da tarefa no banco de dados para Pendente, utilizando o comando SQL UPDATE.]
 * Em `app.py`: \[ Foi criada a rota `/reabrir/<id>`, que verifica se a tarefa existe e se está concluída antes de realizar a alteração. A rota aceita apenas requisições POST.]
-* Em `index.html`: \[Foi implementada uma condição com Jinja2 para exibir o botão Reabrir somente nas tarefas que possuem o status Concluída.
+* Em `index.html`: \Foi implementada uma condição com Jinja2 para exibir o botão Reabrir somente nas tarefas que possuem o status Concluída.
 
-]
 
-**O que aprendi / maior dificuldade:** \[Com essa implementação, foi possível compreender melhor a integração entre Python, Flask, HTML e MySQL, além de trabalhar com rotas, condições e atualização de registros no banco de dados.]
+
+**O que aprendi / maior dificuldade:** \Com essa implementação, foi possível compreender melhor a integração entre Python, Flask, HTML e MySQL, além de trabalhar com rotas, condições e atualização de registros no banco de dados.
 
 ## Limitações conhecidas
 
@@ -187,11 +189,11 @@ Uma das funcionalidades desenvolvidas durante o projeto foi a possibilidade de r
 
 * \[ ] Publicar o sistema na internet (deploy)
 * \[ ] Mover os segredos do código para variáveis de ambiente
-* \[ ] \[Uma ideia sua: filtrar por categoria, ordenar por prazo, buscar por nome...]
+* \[ ] \Uma ideia sua: filtrar por categoria, ordenar por prazo, buscar por nome...
 
 ## Autor(a)
 
-**\[Carlos Eduardo Oliveira Santos]**
+**\Carlos Eduardo Oliveira Santos**
 
 * GitHub: [https://github.com/carlossantos0101](https://github.com/carlossantos0101)
 * E-mail: \[carlosed.santos.senai@gmail.com]
