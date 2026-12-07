@@ -50,13 +50,11 @@ Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 
 |Login|Lista de tarefas|
 |-|-|
-|!\[Tela de login](docs/prints/login.png|!\
-[Lista de tarefas](docs/prints/lista.png)|
+|![Tela de login](docs/prints/login.png)|![Lista de tarefas](docs/prints/lista.png)|
 
 |Nova tarefa|Tarefa concluída e botão Reabrir|
 |-|-|
-|!\[Formulário de nova tarefa](docs/prints/formulario.png)|!\
-[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
+|![Formulário de nova tarefa](docs/prints/formulario.png)|![Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
 
 ## Tecnologias usadas
 
