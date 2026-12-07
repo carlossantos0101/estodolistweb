@@ -1,6 +1,13 @@
+# Segredos: NUNCA vão para o GitHub! (chaves, senhas, tokens, etc.)
+
+.env
+
 # Configuração do Kilo (ferramenta local)
 .kilo/
 
 # Python
 __pycache__/
 *.pyc
+
+.venv/
+.vercel/

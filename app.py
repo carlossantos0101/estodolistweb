@@ -1,18 +1,25 @@
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, reabrir_tarefa, alterar_tarefa, apagar_tarefa) 
+import os 
 from datetime import date
+from dotenv import load_dotenv
 
 # Lista de categorias que aparecem no <select> do formulario.html
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
 
-# A aplicação precisa ser criada ANTES de usar o decorador @app.route
-app = Flask(__name__)                 # cria a aplicação Flask
-app.secret_key = "dssenai"            # chave secreta (necessária pra sessão/flash funcionar)
+load_dotenv()  # Carrega as variáveis de ambiente do arquivo .env
 
+app = Flask(__name__, static_folder="public", static_url_path="")
 
-# Dados de acesso do ADMIN (login fixo da aplicação)
-ADMIN_EMAIL = "carloseduardo@gmail.com"
-ADMIN_SENHA = "123456"
+app.secret_key = os.environ["SECRET_KEY"]  # Chave secreta para sessões
+ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]  # E-mail do administrador
+ADMIN_SENHA = os.environ["ADMIN_SENHA"]  # Senha do administrador
+
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True, # Cookie de sessão só acessível via HTTP
+    SESSION_COOKIE_SAMESITE="Lax", # Cookie de sessão só enviado para o mesmo site
+    SESSION_COOKIE_SECURE= os.environ.get("SESSION_COOKIE_SECURE") == "1",
+)
 
 # Função que CONFERE os dados da tarefa e devolve uma lista de erros.
 # Lista vazia = tudo certo. Lista com itens = algo errado.

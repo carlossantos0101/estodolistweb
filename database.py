@@ -1,24 +1,28 @@
-import mysql.connector
-from mysql.connector import Error
+import os 
+
+import psycopg
+
+from psycopg import Error
+
+from psycopg.rows import dict_row
 
 # Abre a conexao com o banco MySQL e devolve (conexao, cursor).
 # O cursor e o "ponteiro" que executa os comandos SQL.
 def conectar():
     try:
-        conexao = mysql.connector.connect(
-        host="localhost",   #Endereço
-        user="root",    #Usuario
-        password="senai",   #Senha
-        database="estodolist"   #DataBase criado
+        conexao= psycopg.connect(
+            os.environ["DATABASE_URL"], # URL do banco de dados
+            row_factory=dict_row, # Faz com que o cursor devolva dicionários
+            prepare_threshold=None, # Desativa o "server side cursor" (necessário para INSERT)
+            connect_timeout=10,
+            
         )
-        cursor =  conexao.cursor(dictionary=True)
-        # retorna duas informações: Conexão e cursor
+        cursor = conexao.cursor()
         return conexao, cursor
-    
     except Error as erro:
         print(f"ERRO! Falha ao se conectar com o banco de dados: {erro}")
         return None, None 
-
+    
 
 def inserir_tarefa(nome_tarefa,descricao,categoria,data_prazo,prioridade):
     conexao, cursor = conectar() # Se conectar com BD
