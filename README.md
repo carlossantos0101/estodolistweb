@@ -41,12 +41,6 @@ O projeto foi desenvolvido como atividade prática do curso de Desenvolvimento d
 
 ## Telas
 
-<!--
-Tire prints do sistema funcionando (tecla Windows + Shift + S) e salve na
-pasta docs/prints do projeto. Troque os nomes abaixo pelos nomes dos seus
-arquivos. Se a imagem não aparecer no GitHub, confira se o nome do arquivo
-está igualzinho (maiúsculas e minúsculas contam) e se você fez o push da pasta.
-Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 
 |Login|Lista de tarefas|
 |-|-|
@@ -194,7 +188,7 @@ Uma das funcionalidades desenvolvidas durante o projeto foi a possibilidade de r
 **\Carlos Eduardo Oliveira Santos**
 
 * GitHub: [https://github.com/carlossantos0101](https://github.com/carlossantos0101)
-* E-mail: \[carlosed.santos.senai@gmail.com]
+* E-mail: carlosed.santos.senai@gmail.com
 
 <!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
 
